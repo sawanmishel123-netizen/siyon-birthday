@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YNWA - Happy 17th Birthday Siyon! 🎉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --liverpool-red: #C8102E;
+            --liverpool-dark-red: #A0001E;
+            --liverpool-gold: #F6EB61;
+            --liverpool-white: #FFFFFF;
+            --liverpool-black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--liverpool-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Anfield pitch background pattern */
+        .pitch-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(to right, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.95)),
+                repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255, 255, 255, 0.05) 20px, rgba(255, 255, 255, 0.05) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255, 255, 255, 0.05) 20px, rgba(255, 255, 255, 0.05) 40px);
+            z-index: -2;
+        }
+        
+        /* Stadium lights effect */
+        .stadium-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 10%, rgba(200, 16, 46, 0.15) 0%, transparent 20%),
+                       radial-gradient(circle at 80% 10%, rgba(200, 16, 46, 0.15) 0%, transparent 20%),
+                       radial-gradient(circle at 40% 90%, rgba(246, 235, 97, 0.1) 0%, transparent 20%),
+                       radial-gradient(circle at 60% 90%, rgba(246, 235, 97, 0.1) 0%, transparent 20%);
+            z-index: -1;
+            animation: lightsPulse 8s infinite alternate;
+        }
+        
+        @keyframes lightsPulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header with Liverpool theme */
+        .header {
+            text-align: center;
+            padding: 30px 0 50px;
+            position: relative;
+        }
+        
+        .ynwa-banner {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4.5rem;
+            letter-spacing: 5px;
+            color: var(--liverpool-white);
+            text-shadow: 0 0 20px var(--liverpool-red);
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .ynwa-banner::before, .ynwa-banner::after {
+            content: "⚽";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            color: var(--liverpool-gold);
+        }
+        
+        .ynwa-banner::before {
+            left: 10%;
+        }
+        
+        .ynwa-banner::after {
+            right: 10%;
+        }
+        
+        .birthday-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(to right, var(--liverpool-gold), var(--liverpool-white), var(--liverpool-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .siyon-name {
+            color: var(--liverpool-red);
+            text-shadow: 0 0 15px rgba(200, 16, 46, 0.8);
+            font-size: 4.5rem;
+            display: inline-block;
+            transform: rotate(-2deg);
+            animation: nameGlow 3s infinite alternate;
+            font-weight: 900;
+        }
+        
+        @keyframes nameGlow {
+            0% { text-shadow: 0 0 10px rgba(200, 16, 46, 0.8); }
+            100% { text-shadow: 0 0 25px rgba(200, 16, 46, 1), 0 0 35px rgba(200, 16, 46, 0.7); }
+        }
+        
+        .age-display {
+            font-size: 8rem;
+            font-weight: 900;
+            color: var(--liverpool-gold);
+            text-shadow: 0 0 30px rgba(246, 235, 97, 0.8);
+            margin: 20px 0;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .age-display::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 5px;
+            background: var(--liverpool-red);
+            border-radius: 3px;
+        }
+        
+        /* Main content area */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin: 40px 0;
+        }
+        
+        /* Photo section with Liverpool frame */
+        .photo-section {
+            flex: 1;
+            min-width: 350px;
+            max-width: 550px;
+        }
+        
+        .photo-frame {
+            background: rgba(0, 0, 0, 0.7);
+            border: 5px solid var(--liverpool-red);
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 16, 46, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .photo-frame::before {
+            content: "YNWA";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--liverpool-red);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .photo-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #111, #333);
+        }
+        
+        /* Image that will show entire photo */
+        .player-photo {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+            transition: transform 0.5s;
+        }
+        
+        .player-photo:hover {
+            transform: scale(1.03);
+        }
+        
+        .photo-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--liverpool-gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Message section */
+        .message-section {
+            flex: 1;
+            min-width: 350px;
+            max-width: 550px;
+        }
+        
+        .message-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid var(--liverpool-red);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--liverpool-red), var(--liverpool-gold), var(--liverpool-red));
+        }
+        
+        .message-title {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--liverpool-gold);
+            text-align: center;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .message-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--liverpool-red);
+        }
+        
+        .message-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: var(--liverpool-gold);
+            font-weight: 700;
+        }
+        
+        .lfc-badge {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: var(--liverpool-red);
+            border-radius: 50%;
+            margin: 0 5px;
+            position: relative;
+            top: 5px;
+        }
+        
+        /* Interactive section */
+        .interactive-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .interactive-card {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--liverpool-red);
+            box-shadow: 0 10px 25px rgba(200, 16, 46, 0.3);
+        }
+        
+        .interactive-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--liverpool-gold);
+            transition: transform 0.3s;
+        }
+        
+        .interactive-card:hover i {
+            transform: scale(1.2);
+        }
+        
+        .interactive-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--liverpool-white);
+        }
+        
+        .interactive-card p {
+            color: #ccc;
+            font-size: 1rem;
+        }
+        
+        /* Cake section with Liverpool theme */
+        .cake-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            border: 3px solid var(--liverpool-red);
+            position: relative;
+        }
+        
+        .cake-section::before {
+            content: "Make a Wish!";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--liverpool-red);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .cake {
+            font-size: 6rem;
+            cursor: pointer;
+            display: inline-block;
+            animation: float 3s infinite alternate;
+            filter: drop-shadow(0 0 10px rgba(246, 235, 97, 0.7));
+            margin-bottom: 20px;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .counter {
+            font-size: 2.5rem;
+            margin-top: 10px;
+            color: var(--liverpool-gold);
+            font-weight: 700;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+        
+        .secret-message {
+            display: none;
+            background: rgba(200, 16, 46, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 1s;
+            border: 3px solid var(--liverpool-gold);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top: 2px solid rgba(200, 16, 46, 0.3);
+            position: relative;
+        }
+        
+        .footer::before {
+            content: "You'll Never Walk Alone";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--liverpool-black);
+            color: var(--liverpool-gold);
+            padding: 5px 20px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        .liverpool-crest {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--liverpool-red);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: var(--liverpool-gold);
+            border: 3px solid var(--liverpool-gold);
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--liverpool-red);
+            top: -10px;
+            z-index: 999;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .ynwa-banner { font-size: 3.5rem; }
+            .birthday-title { font-size: 3rem; }
+            .siyon-name { font-size: 3.5rem; }
+            .age-display { font-size: 6rem; }
+            .main-content { flex-direction: column; align-items: center; }
+        }
+        
+        @media (max-width: 576px) {
+            .ynwa-banner { font-size: 2.5rem; }
+            .birthday-title { font-size: 2.2rem; }
+            .siyon-name { font-size: 2.5rem; }
+            .age-display { font-size: 4.5rem; }
+            .interactive-section { grid-template-columns: 1fr; }
+            .photo-container { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="pitch-bg"></div>
+    <div class="stadium-lights"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="ynwa-banner">YOU'LL NEVER WALK ALONE</div>
+            <h1 class="birthday-title">HAPPY 17TH BIRTHDAY <span class="siyon-name">SIYON RAPHAEL</span>!</h1>
+            <div class="age-display">17</div>
+            <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto;">Celebrating 17 years of awesomeness with Liverpool spirit! YNWA! 🔴</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="photo-section">
+                <div class="photo-frame">
+                    <div class="photo-container">
+                       <img src="siyon.jpg" alt="Siyon Raphael - Liverpool Fan" class="player-photo" id="siyonPhoto">
+                    </div>
+                    <p class="photo-caption">Our star player turns 17! 🔴⚽</p>
+                </div>
+                
+                <div class="interactive-card" id="kidnapMemory">
+                    <i class="fas fa-mask"></i>
+                    <h3>Memory Lane</h3>
+                    <p>Click to reveal a fun memory</p>
+                </div>
+            </section>
+            
+            <section class="message-section">
+                <div class="message-box">
+                    <h2 class="message-title">A Special Message for You</h2>
+                    <div class="message-content">
+                        <p>Dear <span class="highlight">Siyon</span>,</p>
+                        <p>Happy 17th birthday! <span class="lfc-badge"></span> Today we celebrate not just another year, but the incredible person you've become - passionate, talented, and a true Liverpool supporter through and through!</p>
+                        <p>At 17, you're stepping onto the pitch of life with endless possibilities ahead. Just like Liverpool's famous comebacks, you have the resilience and determination to overcome any challenge and achieve your goals.</p>
+                        <p>This year will bring new adventures, triumphs, and memories that will last a lifetime. Embrace every moment, chase your dreams with that signature Siyon enthusiasm, and remember - <span class="highlight">You'll Never Walk Alone</span>!</p>
+                        <p>May your 17th year be filled with victories (both on and off the pitch), laughter that echoes through Anfield, and joy that outshines the Champions League trophy!</p>
+                        <p class="highlight">With all our love and Liverpool spirit,<br>Your Family</p>
+                    </div>
+                </div>
+                
+                <div class="interactive-section">
+                    <div class="interactive-card" id="wishCard">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Birthday Trophy</h3>
+                        <p>Click to claim your birthday wish!</p>
+                    </div>
+                    
+                    <div class="interactive-card" id="futureCard">
+                        <i class="fas fa-stars"></i>
+                        <h3>Future Legend</h3>
+                        <p>Click to see your bright future</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="cake-section">
+            <div class="cake" id="birthdayCake">
+                🎂
+            </div>
+            <p style="font-size: 1.2rem; margin-bottom: 10px;">Click the cake to light the candles! Make a wish at 17!</p>
+            <div class="counter">Candles lit: <span id="candleCount">0</span>/17</div>
+            
+            <div class="secret-message" id="secretMessage">
+                <h3 style="font-size: 2.5rem; margin-bottom: 15px;">🎉 GOAL! YOU DID IT! 🎉</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 10px;">All 17 candles are lit! Your wish is on its way!</p>
+                <p style="font-size: 1.1rem;">This year will be your Champions League victory parade! YNWA!</p>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="liverpool-crest">
+                🔴
+            </div>
+            <p style="font-size: 1.2rem; margin-bottom: 10px;">Made with ❤️ for Siyon Raphael's 17th Birthday</p>
+            <p style="font-size: 1.1rem; margin-bottom: 5px;">February 5, 2026 • You're officially 17 years amazing!</p>
+            <p style="font-size: 1rem; color: var(--liverpool-gold);">"Liverpool wasn't built in a day. But neither was our love for you!"</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Create Liverpool-themed confetti
+        function createConfetti() {
+            const colors = ['#C8102E', '#F6EB61', '#FFFFFF', '#000000'];
+            const confettiShapes = ['⚽', '🔴', '⭐', '🏆'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                
+                // Randomly decide if it's a shape or colored square
+                if (Math.random() > 0.7) {
+                    confetti.textContent = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
+                    confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    confetti.style.background = 'transparent';
+                    confetti.style.width = 'auto';
+                    confetti.style.height = 'auto';
+                } else {
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                }
+                
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Birthday cake interaction
+        const cake = document.getElementById('birthdayCake');
+        const candleCount = document.getElementById('candleCount');
+        const secretMessage = document.getElementById('secretMessage');
+        let count = 0;
+        
+        cake.addEventListener('click', function() {
+            if (count < 17) {
+                count++;
+                candleCount.textContent = count;
+                
+                // Add a bounce effect
+                cake.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cake.style.transform = 'scale(1)';
+                }, 200);
+                
+                // Create mini confetti on each click
+                createMiniConfetti();
+                
+                // Play candle lighting sound
+                playCandleSound();
+                
+                // If all candles are lit
+                if (count === 17) {
+                    secretMessage.style.display = 'block';
+                    createConfetti();
+                    playYoullNeverWalkAlone();
+                    
+                    // Anfield crowd chant effect
+                    setTimeout(() => {
+                        document.body.style.animation = 'none';
+                        setTimeout(() => {
+                            document.body.style.animation = 'stadiumChant 0.5s 3';
+                        }, 10);
+                    }, 500);
+                }
+            }
+        });
+        
+        // Mini confetti for cake clicks
+        function createMiniConfetti() {
+            const colors = ['#C8102E', '#F6EB61'];
+            
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '8px';
+                confetti.style.height = '8px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '70vh';
+                confetti.style.zIndex = '999';
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(-${Math.random() * 150 + 50}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'ease-out'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Interactive cards
+        const kidnapMemory = document.getElementById('kidnapMemory');
+        const wishCard = document.getElementById('wishCard');
+        const futureCard = document.getElementById('futureCard');
+        
+        kidnapMemory.addEventListener('click', function() {
+            this.innerHTML = `
+                <i class="fas fa-video" style="color: #C8102E;"></i>
+                <h3>Remember When...</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">We used to make kidnapping videos dressed up as kidnappers. It was fun times. We should do more of these activities together!</p>
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #F6EB61;">
+                    <i class="fas fa-camera"></i> Those videos are legendary!
+                </div>
+            `;
+            this.style.borderColor = '#C8102E';
+            createMiniConfetti();
+        });
+        
+        wishCard.addEventListener('click', function() {
+            this.innerHTML = `
+                <i class="fas fa-trophy" style="color: #F6EB61;"></i>
+                <h3>Our Wish For You</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">We wish you a year filled with victories, happiness, and success in all you do. May Liverpool win the league this year just for you!</p>
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #F6EB61;">
+                    <i class="fas fa-medal"></i> Champions League energy for your 17th!
+                </div>
+            `;
+            createMiniConfetti();
+        });
+        
+        futureCard.addEventListener('click', function() {
+            this.innerHTML = `
+                <i class="fas fa-stars" style="color: #C8102E;"></i>
+                <h3>Your Future</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">We see amazing achievements ahead! Whether you're scoring goals on the pitch or in life, you're destined for greatness. The Kop will sing your name!</p>
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #F6EB61;">
+                    <i class="fas fa-arrow-up"></i> The sky's the limit!
+                </div>
+            `;
+            createMiniConfetti();
+        });
+        
+        // Sound functions
+        function playCandleSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800 + (count * 20);
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.1);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+        
+        function playYoullNeverWalkAlone() {
+            const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00];
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            let time = audioContext.currentTime;
+            
+            notes.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = freq;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0, time);
+                gainNode.gain.linearRampToValueAtTime(0.3, time + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.8);
+                
+                oscillator.start(time);
+                oscillator.stop(time + 0.8);
+                
+                time += 0.3;
+            });
+        }
+        
+        // Initial confetti on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                createConfetti();
+                
+                // Add stadium chant animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes stadiumChant {
+                        0% { transform: translateX(0); }
+                        25% { transform: translateX(-5px); }
+                        50% { transform: translateX(0); }
+                        75% { transform: translateX(5px); }
+                        100% { transform: translateX(0); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }, 1000);
+        });
+        
+        // Instructions for adding Siyon's photo
+        console.log("To add Siyon's photo:");
+        console.log("1. Replace the img tag src on line 293");
+        console.log("2. Make sure the photo has a landscape orientation for best display");
+        console.log("3. The image will automatically fit and show the entire photo");
+    </script>
+</body>
+</html>
